@@ -1,0 +1,27 @@
+// AOSP build integration for the ViPER4Android-X APK.
+//
+// The APK is produced by the gradle build in this repo (it depends on
+// AndroidX artifacts that are not part of the platform build):
+//
+//     make release
+//
+// which also stages the artifact at the fixed path referenced below.
+//
+// Installed as a priv-app so android.permission.MODIFY_AUDIO_ROUTING is
+// granted through permissions/privapp-permissions-viper4android.xml.
+// That grant is what makes audioserver instantiate the vendor ViPER DSP
+// effect (libv4a_aidl.so) and lets the app drive it over the viper.control
+// binder service; no platform signing is required.
+android_app_import {
+    name: "ViPER4Android",
+    owner: "ViPER4Android-X",
+    apk: "apk/ViPER4Android.apk",
+    system_ext_specific: true,
+    privileged: true,
+    presigned: true,
+    preprocessed: true,
+    overrides: ["AudioFX", "MusicFX"],
+    dex_preopt: {
+        enabled: false,
+    },
+}

@@ -17,6 +17,7 @@ release:
 	$(GRADLE) assembleRelease
 	@mkdir -p $(APK_DIR)
 	@cp $(OUT_DIR)/release/app-release.apk $(APK_DIR)/ViPER4Android-$(VERSION).apk
+	@cp $(OUT_DIR)/release/app-release.apk $(APK_DIR)/ViPER4Android.apk
 	@echo "APK: $(APK_DIR)/ViPER4Android-$(VERSION).apk"
 
 lint:
