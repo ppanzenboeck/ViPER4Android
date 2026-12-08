@@ -161,13 +161,3 @@ cc_library_shared {
         all: true,
     },
 }
-
-// Linker namespace configuration for the vendor image: the effect HAL
-// dlopens /vendor/lib64/soundfx/libv4a_aidl.so, whose AIDL glue links the
-// platform effect-impl headers; this pb keeps that dlopen resolvable.
-prebuilt_etc {
-    name: "viper4android-ld.config",
-    vendor: true,
-    src: "linker.config.pb",
-    filename: "linker.config.pb",
-}
